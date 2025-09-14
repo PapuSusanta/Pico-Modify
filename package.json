@@ -1,0 +1,18 @@
+{
+  "name": "pico-modify",
+  "version": "1.0.0",
+  "description": "Pico css modify using scss",
+  "main": "index.js",
+  "scripts": {
+    "watch": "sass --watch src/custom.scss dist/custom.css --style=compressed --load-path=node_modules",
+    "watch:scss": "sass --watch src/custom.scss dist/custom.css --style=compressed"
+  },
+  "author": "Susanta Maji",
+  "license": "ISC",
+  "dependencies": {
+    "@picocss/pico": "^2.1.1"
+  },
+  "devDependencies": {
+    "sass": "^1.92.1"
+  }
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <!-- 👈 force light theme by default -->
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pico CSS — Responsive Test</title>
+
+    <!-- Pico CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@picocss/pico@latest/css/pico.min.css"
+    />
+
+    <!-- Your overrides -->
+    <link rel="stylesheet" href="dist/custom.css" />
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <ul>
+          <li><strong>Pico Test</strong></li>
+        </ul>
+        <ul>
+          <li><a href="#typography">Typography</a></li>
+          <li><a href="#components">Components</a></li>
+          <li><a href="#forms">Forms</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section>
+        <h1>Pico CSS Responsive Test</h1>
+        <p class="lead">
+          Default theme is always light, regardless of system preference.
+        </p>
+      </section>
+
+      <section id="components">
+        <h2>Components</h2>
+        <div class="grid">
+          <article>
+            <h3>Buttons</h3>
+            <p>
+              <a class="contrast" href="#">Contrast</a>
+              <a class="primary" href="#">Primary</a>
+              <a class="secondary" href="#">Secondary</a>
+            </p>
+          </article>
+
+          <article>
+            <h3>Table</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Free</td>
+                  <td>$0</td>
+                  <td><span class="badge">ok</span></td>
+                </tr>
+                <tr>
+                  <td>Pro</td>
+                  <td>$49</td>
+                  <td><span class="badge primary">popular</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+
+      <section id="forms">
+        <h2>Forms</h2>
+        <form class="grid">
+          <label>
+            Name
+            <input type="text" placeholder="Jane Doe" />
+          </label>
+          <label>
+            Email
+            <input type="email" placeholder="jane@example.com" />
+          </label>
+          <label>
+            Plan
+            <select>
+              <option>Free</option>
+              <option selected>Pro</option>
+            </select>
+          </label>
+          <label>
+            Message
+            <textarea placeholder="Your message"></textarea>
+          </label>
+          <button type="submit" class="primary">Submit</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="container">
+      <small>&copy; 2025 Pico CSS Test</small>
+      <button id="theme-toggle" class="secondary" style="margin-left: 1rem">
+        Toggle theme
+      </button>
+    </footer>
+
+    <script>
+      // Theme toggle (manual only, starts from light)
+      const toggle = document.getElementById("theme-toggle");
+      const html = document.documentElement;
+
+      toggle.addEventListener("click", () => {
+        html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
+      });
+    </script>
+  </body>
+</html>
